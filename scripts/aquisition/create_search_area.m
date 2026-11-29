@@ -18,6 +18,7 @@ fprintf('Northing Range (Y): %d to %d\n', south_northing, north_northing);
 fprintf('=======================================================\n\n');
 
 %2.a Load all text download links into array
+% ex link: https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/CA_AZ_FEMA_R9_Lidar_2017_D18/CA_FEMA_Z4_B1_2018/
 laz_download_links = readlines("data\online_laz_download_links.txt");
 laz_download_links = laz_download_links(strlength(laz_download_links) > 0); %Remove empty lines
 

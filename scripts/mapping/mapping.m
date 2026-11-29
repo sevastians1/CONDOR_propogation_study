@@ -14,11 +14,11 @@ outputFileName = sprintf('processed_tile_%s.mat', tileID);
 % outputFileName is now: 'processed_tile_59172061.mat'
 
 reader = lasFileReader(fileName);
-ptCloud = readPointCloud(reader);
+%ptCloud = readPointCloud(reader);
 
 % 1.b Read ONLY Class 2 (Ground) points directly from the file
 %Class 2: Ground Class 3: Low vegetation Class 4: Medium vegetation Class 5: High vegetation
-ptCloudGround = readPointCloud(reader, 'Classification', 2);
+ptCloudGround = readPointCloud(reader); %readPointCloud(reader, 'Classification', 2);
 
 %% 2.a Extract raw coordinates directly from your pointCloud object
 X = ptCloudGround.Location(:, 1);
@@ -52,7 +52,7 @@ rowIdx = min(max(floor((Y - yMin) / gridStep) + 1, 1), numRows);
 linearIdx = sub2ind([numRows, numCols], rowIdx, colIdx);
 
 % Average Z elevations in each cell using accumarray
-Z_elevation = accumarray(linearIdx, Z, [numRows * numCols, 1], @median, NaN);
+Z_elevation = accumarray(linearIdx, Z, [numRows * numCols, 1], @mean, NaN);
 Z_elevation = reshape(Z_elevation, [numRows, numCols]);
 
 % Create full 2D coordinate matrices for plotting

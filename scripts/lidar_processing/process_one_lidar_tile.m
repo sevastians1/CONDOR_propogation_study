@@ -45,8 +45,6 @@ function process_one_lidar_tile(fileName)
     
     %Construct the X grid and ygrid
     [X_grid, Y_grid] = meshgrid(xRange, yRange);
-    X_grid = single(X_grid);
-    Y_grid = single(Y_grid);
     clear X Y Z colIdx rowIdx linearIdx zSum zCount;
     
     
@@ -78,17 +76,25 @@ function process_one_lidar_tile(fileName)
     tileData.Veg.VegEasting = Xv_sub;
     tileData.Veg.VegNorthing = Yv_sub;
     tileData.Veg.VegElevation = Zv_sub;
-    tileData.Signal_strength = []; % Reserved slot for your future signal survey data
-    
+
+    tileData.Signal_strength = NaN(size(Z_elevation));
+    tileData.Signal_count = zeros(size(Z_elevation));
+
     %% 6. Save to Disk using -v7.3 (HDF5 Binary Format)
     
-    %6.a Define output file name based off of filename
-    [~, baseFileName, ~] = fileparts(fileName);
-    tileID = regexp(baseFileName, '\d+$', 'match'); 
-    tileID = tileID{1}; % Converts cell array to string ('59172061')
-    outputFileName = sprintf('tile_%s.mat', tileID);
-    outputFileName = "./data/processed_lidar_tiles/" + outputFileName;
+    %6.a Define output file name based off of bounds
     
+    top_left_northing = yMin / 100;
+    top_left_easting = xMin / 100;
+    bottom_right_northing = yMax / 100;
+    bottom_right_easting = xMax / 100;
+
+    tile_id = sprintf('%.0f_%.0f_%.0f_%.0f', ...
+        top_left_northing, top_left_easting, ...
+        bottom_right_northing, bottom_right_easting);
+
+    outputFileName = "./data/processed_lidar_tiles/tile_" + tile_id;
+
     %6.b Save 
     fprintf('Saving tile struct to %s...\n', outputFileName);
     save(outputFileName, 'tileData', '-v7.3');

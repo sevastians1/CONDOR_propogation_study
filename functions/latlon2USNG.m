@@ -4,7 +4,7 @@ function [easting, northing] = latlon2USNG(lat, lon)
 
     [easting, northing] = projfwd(crs, lat, lon);
 
-    easting = floor(easting / 1000);
-    northing = floor(northing/ 1000);
+    % easting = (easting / 100);
+    % northing = (northing/ 100);
 
 end

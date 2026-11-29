@@ -1,69 +1,65 @@
-% 1. Load your tile data into a container structure
-D = load('C:\Users\sevas\Documents\MATLAB\CONDOR\data\processed_lidar_tiles\tile_59132061.mat');
+% 1. Load tile data into a container structure
+D = load('C:\Users\sevas\Documents\MATLAB\CONDOR\data\processed_lidar_tiles\tile_20610_59175_20655_59220.mat');
 
-% 2. Extract your grids
+% 2. Extract grids
 X = D.tileData.EastingGrid;
 Y = D.tileData.NorthingGrid;
 Z = D.tileData.ElevationGrid;
 
-figure('Color', 'white');
+% 3. Create figure and explicit axes handle
+fig = figure('Color', 'white');
+ax = axes(fig);
 
-% 3. Choose your contour style:
-
-% --- Option A: Filled Contour Map (Smoothed elevation bands with a color gradient) ---
-%contourf(X, Y, Z, 20, 'LineColor', 'none'); 
-
-% --- Option B: Traditional Line Contours (Uncomment below if you want visible contour lines) ---
-contour(X, Y, Z, 25, 'LineWidth', 0.8, 'ShowText', 'on'); 
-
-% 4. Format the plot
-grid off
-axis image;       % Keeps spatial proportions square
-colorbar;         % Adds scale bar for elevation
-colormap('parula'); % Colormap (or use demcmap(Z) for automatic elevation coloring)
-title('Topographic Contour Map');
-xlabel('Easting (m)');
-ylabel('Northing (m)');
+% 4. Plot filled contours and optional overlay lines onto ax
+contourf(ax, X, Y, Z, 20, 'LineColor', 'none');
+hold(ax, 'on');
+contour(ax, X, Y, Z, 20, 'k', 'LineWidth', 0.35); % Comment out if you only want filled contours
+hold(ax, 'off');
 
 
+% 5. Create RSSI trail overlay
+ax2 = axes(fig);
 
-%------------------------Do not run this------------------
+signal_data = D.tileData.Signal_strength;
 
-xVector = D.tileData.EastingGrid(1, :);
-yVector = D.tileData.NorthingGrid(:, 1);
+% Find cells containing RSSI measurements
+[northing_idx, easting_idx] = find(~isnan(signal_data));
 
-figure('Color', 'white');
-% Pass xVector and yVector so the axes show real UTM/State Plane coordinates
-imagesc(xVector, yVector, D.tileData.ElevationGrid);
-set(gca, 'YDir', 'normal'); % Ensures North points up correctly
-axis image;
-colorbar;
-colormap(terrain); % 'terrain' or 'parula' work great for elevation
-title('2D Elevation Map');
-xlabel('Easting (m)');
-ylabel('Northing (m)');
+% Get geographic coordinates of those cells
+rssi_easting = X(sub2ind(size(X), northing_idx, easting_idx));
+rssi_northing = Y(sub2ind(size(Y), northing_idx, easting_idx));
 
-hold on;
-scatter(D.tileData.Veg.VegEasting, D.tileData.Veg.VegNorthing, 5, 'green', 'filled');
-hold off;
+rssi_values = signal_data(~isnan(signal_data));
 
-%---------------Script to run it faster with contours
+% Normalize RSSI to brightness (0 to 1)
+brightness = (rssi_values - (-120)) / (-40 - (-120));
+brightness = max(0, min(1, brightness));
 
-figure('Color', 'white');
+% Plot individual measurement locations
+scatter(ax2, rssi_easting, rssi_northing, ...
+    12, brightness, 'filled');
 
-% 1. Fast background elevation raster (handles the heavy lifting instantly)
-imagesc(D.tileData.EastingGrid(1, :), D.tileData.NorthingGrid(:, 1), D.tileData.ElevationGrid);
-set(gca, 'YDir', 'normal');
-axis image;
-colorbar;
-hold on;
+colormap(ax2, hot);
+clim(ax2, [0 1]);
 
-% 2. Clean, sparse vector contour lines overlaid on top (using a downsampled step for speed)
-step = 1; 
-contour(D.tileData.EastingGrid(1, 1:step:end), ...
-    D.tileData.NorthingGrid(1:step:end, 1), ...
-    D.tileData.ElevationGrid(1:step:end, 1:step:end), ...
-    25, 'LineColor', 'k', 'LineWidth', 0.5); % 10 black topo lines
+% cb2 = colorbar(ax2);
+% cb2.Label.String = 'Signal Strength (brighter = stronger)';
 
-hold off;
-title('Hybrid Map: Fast Raster Base + Vector Contours');
+% Transparent axes
+set(ax2, 'Color', 'none', ...
+    'XColor', 'none', 'YColor', 'none', ...
+    'XTick', [], 'YTick', []);
+
+axis(ax2, 'image');
+xlim(ax2, xlim(ax));
+ylim(ax2, ylim(ax));
+
+linkaxes([ax, ax2]);
+
+
+
+
+% 6. Export axes at target resolution
+ts = string(datetime('now', 'Format', 'MM-dd_HH-mm-ss'));
+export_location = "./output/2D_render/2D_render_" + ts + ".png";
+exportgraphics(fig, export_location, 'ContentType', 'image', 'Resolution', 1200);
