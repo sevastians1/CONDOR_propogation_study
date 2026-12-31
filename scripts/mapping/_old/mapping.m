@@ -52,7 +52,7 @@ rowIdx = min(max(floor((Y - yMin) / gridStep) + 1, 1), numRows);
 linearIdx = sub2ind([numRows, numCols], rowIdx, colIdx);
 
 % Average Z elevations in each cell using accumarray
-Z_elevation = accumarray(linearIdx, Z, [numRows * numCols, 1], @mean, NaN);
+Z_elevation = accumarray(linearIdx, Z, [numRows * numCols, 1], @median, NaN);
 Z_elevation = reshape(Z_elevation, [numRows, numCols]);
 
 % Create full 2D coordinate matrices for plotting

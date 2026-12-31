@@ -1,3 +1,5 @@
 # Ignore all LAZ point-cloud files
 *.laz
 *.asv
+output/*/**
+!output/*/

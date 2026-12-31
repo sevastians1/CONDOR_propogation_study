@@ -14,38 +14,59 @@ function process_one_lidar_tile(fileName)
     Z = ptCloudGround.Location(:, 3);
     
     
-    % 2.a Get x and y limits of box
-    gridStep = 3.28084; %in m
-    xMin = ptCloudGround.XLimits(1); xMax = ptCloudGround.XLimits(2);
-    yMin = ptCloudGround.YLimits(1); yMax = ptCloudGround.YLimits(2);
+    % 2.a Define desired resolution and tile dimensions
+    targetResolution =1;
+    targetStep  =targetResolution * (3937/1200); % One meter in US survey feet
+    tileWidth = 4500; % US survey feet
+
+    % 2.b Calculate number of cells and adjusted grid spacing
+    numCols = round(tileWidth / targetStep );
+    numRows = numCols;
+    gridStep = tileWidth / numCols;
+
+    % 2.c Get nominal tile boundaries
+    xMin = floor(ptCloudGround.XLimits(1) / tileWidth) * tileWidth;
+    yMin = floor(ptCloudGround.YLimits(1) / tileWidth) * tileWidth;
+
+    xMax = xMin + tileWidth;
+    yMax = yMin + tileWidth;
     
-    %2.b Create 2D array that represents the area to be mapped
-    xRange = xMin : gridStep : xMax;
-    yRange = yMin : gridStep : yMax;
+    % 2.d Create coordinate ranges
+    xRange = xMin + (0:numCols-1) * gridStep;
+    yRange = yMin + (0:numRows-1) * gridStep;
+
     
-    %2.c Define the amt of data to be filled
-    numCols = length(xRange);
-    numRows = length(yRange);
+    %% 3. Fill the  2D array with data from ptCloudGround
+    %3.a Construct the empty 2D matrix with center as represenative x-y
+    xCenters = xRange + gridStep/2;
+    yCenters = yRange + gridStep/2;
+
+    [X_grid, Y_grid] = meshgrid(xCenters, yCenters);
     
-    % 2.d Clear reader/ptCloud to free up RAM immediately
-    clear ptCloudGround;
-    
-    %% 3. Fill the empty 2D array with data from ptCloudGround
-    
-    % Map each ground point to its 2D grid cell index
+
+    %3.c Create Z coords with diff methods
+
+
+    % Mean/median calculation
+
     colIdx = min(max(floor((X - xMin) / gridStep) + 1, 1), numCols);
     rowIdx = min(max(floor((Y - yMin) / gridStep) + 1, 1), numRows);
+    % Z_elevation = accumarray([rowIdx, colIdx], Z, [numRows, numCols], @mean, NaN);
+    % Z_elevation = reshape(Z_elevation, [numRows, numCols]);
+
+    %Interpolation method
+    F = scatteredInterpolant(X, Y, Z, 'linear', 'none');
+    Z_elevation = F(X_grid, Y_grid);
+    clear F
     
-    % Convert 2D (row, col) coordinates to 1D linear matrix indices
-    linearIdx = sub2ind([numRows, numCols], rowIdx, colIdx);
-    
-    % Average Z elevations in each cell using accumarray
-    Z_elevation = accumarray(linearIdx, Z, [numRows * numCols, 1], @median, NaN);
-    Z_elevation = reshape(Z_elevation, [numRows, numCols]);
-    
-    %Construct the X grid and ygrid
-    [X_grid, Y_grid] = meshgrid(xRange, yRange);
-    clear X Y Z colIdx rowIdx linearIdx zSum zCount;
+    % Restore empty cells
+    Ground_count = accumarray([rowIdx, colIdx], 1, ...
+        [numRows, numCols], @sum, 0);
+
+    Z_elevation(Ground_count == 0) = NaN;
+
+    %3.d Cleanup
+    clear X Y Z colIdx rowIdx linearIdx zSum zCount ptCloudGround;
     
     
     %% 4. Process Vegetation Points (Classes 3, 4, 5) -> 3D Obstacles
@@ -58,9 +79,9 @@ function process_one_lidar_tile(fileName)
     
     % Heavy downsampling for vegetation to keep storage
     dsVeg = 10; %Divides array into 1/dsVeg small arrays
-    Xv_sub = single(Xv(1:dsVeg:end)); 
-    Yv_sub = single(Yv(1:dsVeg:end));
-    Zv_sub = single(Zv(1:dsVeg:end));
+    Xv_sub = (Xv(1:dsVeg:end)); 
+    Yv_sub = (Yv(1:dsVeg:end));
+    Zv_sub = (Zv(1:dsVeg:end));
     clear Xv Yv Zv;
     
     
@@ -77,8 +98,9 @@ function process_one_lidar_tile(fileName)
     tileData.Veg.VegNorthing = Yv_sub;
     tileData.Veg.VegElevation = Zv_sub;
 
-    tileData.Signal_strength = NaN(size(Z_elevation));
+    tileData.Signal_accumulated = zeros(size(Z_elevation));
     tileData.Signal_count = zeros(size(Z_elevation));
+    tileData.Signal_strength_avg = NaN(size(Z_elevation));
 
     %% 6. Save to Disk using -v7.3 (HDF5 Binary Format)
     

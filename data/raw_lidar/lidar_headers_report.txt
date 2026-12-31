@@ -1,0 +1,676 @@
+Input: C:\Users\sevas\Documents\MATLAB\CONDOR\data\raw_lidar
+Number of files: 7
+
+========================================================================
+=== FILE METADATA ===
+File: C:\Users\sevas\Documents\MATLAB\CONDOR\data\raw_lidar\USGS_LPC_CA_AZ_FEMA_R9_Lidar_2017_D18_59132061.laz
+Size (MiB): 48.94
+LAS version: 1.4
+Point format: 6
+Point count: 11,125,342
+Creation date: 2019-04-12
+Generating software: GeoCue LAS Updater
+System identifier: Optech Galaxy
+Dimensions: X, Y, Z, intensity, return_number, number_of_returns, synthetic, key_point, withheld, overlap, scanner_channel, scan_direction_flag, edge_of_flight_line, classification, user_data, scan_angle, point_source_id, gps_time
+
+=== COORDINATE BOUNDS AND STORAGE ===
+X:
+  Minimum: 5913000.000000000000
+  Maximum: 5917499.990000000224
+  Extent:  4499.990000000224
+  Scale:   0.01
+  Offset:  -0
+Y:
+  Minimum: 2061000.000000000000
+  Maximum: 2065499.989999999991
+  Extent:  4499.989999999991
+  Scale:   0.01
+  Offset:  -0
+Z:
+  Minimum: 726.540000000000
+  Maximum: 3294.610000000000
+  Extent:  2568.070000000000
+  Scale:   0.01
+  Offset:  -0
+Coordinate formula: coordinate = stored integer * scale + offset
+
+=== COORDINATE REFERENCE SYSTEM (CRS) ===
+Name: NAD83(2011) / California zone 4 (ftUS) + NAVD88 height - Geoid12B (ftUS)
+Authority: None
+Coordinate axes and units:
+  X (east): US survey foot [SI conversion factor: 0.30480060960121924]
+  Y (north): US survey foot [SI conversion factor: 0.30480060960121924]
+  Gravity-related height (up): US survey foot [SI conversion factor: 0.30480060960121924]
+Component CRS: NAD83(2011) / California zone 4 (ftUS) ('EPSG', '6422')
+Component CRS: NAVD88 height (ftUS) ('EPSG', '6360')
+Full CRS WKT:
+COMPOUNDCRS["NAD83(2011) / California zone 4 (ftUS) + NAVD88 height - Geoid12B (ftUS)",
+    PROJCRS["NAD83(2011) / California zone 4 (ftUS)",
+        BASEGEOGCRS["NAD83(2011)",
+            DATUM["NAD83 (National Spatial Reference System 2011)",
+                ELLIPSOID["GRS 1980",6378137,298.257222101,
+                    LENGTHUNIT["metre",1]]],
+            PRIMEM["Greenwich",0,
+                ANGLEUNIT["degree",0.0174532925199433]],
+            ID["EPSG",6318]],
+        CONVERSION["unnamed",
+            METHOD["Lambert Conic Conformal (2SP)",
+                ID["EPSG",9802]],
+            PARAMETER["Latitude of 1st standard parallel",37.25,
+                ANGLEUNIT["degree",0.0174532925199433],
+                ID["EPSG",8823]],
+            PARAMETER["Latitude of 2nd standard parallel",36,
+                ANGLEUNIT["degree",0.0174532925199433],
+                ID["EPSG",8824]],
+            PARAMETER["Latitude of false origin",35.3333333333333,
+                ANGLEUNIT["degree",0.0174532925199433],
+                ID["EPSG",8821]],
+            PARAMETER["Longitude of false origin",-119,
+                ANGLEUNIT["degree",0.0174532925199433],
+                ID["EPSG",8822]],
+            PARAMETER["Easting at false origin",6561666.667,
+                LENGTHUNIT["US survey foot",0.304800609601219],
+                ID["EPSG",8826]],
+            PARAMETER["Northing at false origin",1640416.667,
+                LENGTHUNIT["US survey foot",0.304800609601219],
+                ID["EPSG",8827]]],
+        CS[Cartesian,2],
+            AXIS["x",east,
+                ORDER[1],
+                LENGTHUNIT["US survey foot",0.304800609601219]],
+            AXIS["y",north,
+                ORDER[2],
+                LENGTHUNIT["US survey foot",0.304800609601219]],
+        ID["EPSG",6422]],
+    VERTCRS["NAVD88 height (ftUS)",
+        VDATUM["North American Vertical Datum 1988"],
+        CS[vertical,1],
+            AXIS["gravity-related height",up,
+                LENGTHUNIT["US survey foot",0.304800609601219]],
+        GEOIDMODEL["GEOID12B"],
+        ID["EPSG",6360]]]
+
+=== VARIABLE LENGTH RECORDS (VLR / EVLR) ===
+VLR: user='LASF_Projection', id=2112, description='OGC WKT Coordinate System'
+VLR: user='laszip encoded', id=22204, description='http://laszip.org'
+
+Note: header bounds cover all points, not ground class 2 only.
+Point classifications and actual nominal tile edges cannot necessarily be determined from header bounds alone.
+
+========================================================================
+=== FILE METADATA ===
+File: C:\Users\sevas\Documents\MATLAB\CONDOR\data\raw_lidar\USGS_LPC_CA_AZ_FEMA_R9_Lidar_2017_D18_59132065.laz
+Size (MiB): 52.76
+LAS version: 1.4
+Point format: 6
+Point count: 11,159,063
+Creation date: 2019-04-12
+Generating software: GeoCue LAS Updater
+System identifier: Optech Galaxy
+Dimensions: X, Y, Z, intensity, return_number, number_of_returns, synthetic, key_point, withheld, overlap, scanner_channel, scan_direction_flag, edge_of_flight_line, classification, user_data, scan_angle, point_source_id, gps_time
+
+=== COORDINATE BOUNDS AND STORAGE ===
+X:
+  Minimum: 5913000.000000000000
+  Maximum: 5917499.990000000224
+  Extent:  4499.990000000224
+  Scale:   0.01
+  Offset:  -0
+Y:
+  Minimum: 2065500.000000000000
+  Maximum: 2069999.989999999991
+  Extent:  4499.989999999991
+  Scale:   0.01
+  Offset:  -0
+Z:
+  Minimum: 770.180000000000
+  Maximum: 3012.690000000000
+  Extent:  2242.510000000000
+  Scale:   0.01
+  Offset:  -0
+Coordinate formula: coordinate = stored integer * scale + offset
+
+=== COORDINATE REFERENCE SYSTEM (CRS) ===
+Name: NAD83(2011) / California zone 4 (ftUS) + NAVD88 height - Geoid12B (ftUS)
+Authority: None
+Coordinate axes and units:
+  X (east): US survey foot [SI conversion factor: 0.30480060960121924]
+  Y (north): US survey foot [SI conversion factor: 0.30480060960121924]
+  Gravity-related height (up): US survey foot [SI conversion factor: 0.30480060960121924]
+Component CRS: NAD83(2011) / California zone 4 (ftUS) ('EPSG', '6422')
+Component CRS: NAVD88 height (ftUS) ('EPSG', '6360')
+Full CRS WKT:
+COMPOUNDCRS["NAD83(2011) / California zone 4 (ftUS) + NAVD88 height - Geoid12B (ftUS)",
+    PROJCRS["NAD83(2011) / California zone 4 (ftUS)",
+        BASEGEOGCRS["NAD83(2011)",
+            DATUM["NAD83 (National Spatial Reference System 2011)",
+                ELLIPSOID["GRS 1980",6378137,298.257222101,
+                    LENGTHUNIT["metre",1]]],
+            PRIMEM["Greenwich",0,
+                ANGLEUNIT["degree",0.0174532925199433]],
+            ID["EPSG",6318]],
+        CONVERSION["unnamed",
+            METHOD["Lambert Conic Conformal (2SP)",
+                ID["EPSG",9802]],
+            PARAMETER["Latitude of 1st standard parallel",37.25,
+                ANGLEUNIT["degree",0.0174532925199433],
+                ID["EPSG",8823]],
+            PARAMETER["Latitude of 2nd standard parallel",36,
+                ANGLEUNIT["degree",0.0174532925199433],
+                ID["EPSG",8824]],
+            PARAMETER["Latitude of false origin",35.3333333333333,
+                ANGLEUNIT["degree",0.0174532925199433],
+                ID["EPSG",8821]],
+            PARAMETER["Longitude of false origin",-119,
+                ANGLEUNIT["degree",0.0174532925199433],
+                ID["EPSG",8822]],
+            PARAMETER["Easting at false origin",6561666.667,
+                LENGTHUNIT["US survey foot",0.304800609601219],
+                ID["EPSG",8826]],
+            PARAMETER["Northing at false origin",1640416.667,
+                LENGTHUNIT["US survey foot",0.304800609601219],
+                ID["EPSG",8827]]],
+        CS[Cartesian,2],
+            AXIS["x",east,
+                ORDER[1],
+                LENGTHUNIT["US survey foot",0.304800609601219]],
+            AXIS["y",north,
+                ORDER[2],
+                LENGTHUNIT["US survey foot",0.304800609601219]],
+        ID["EPSG",6422]],
+    VERTCRS["NAVD88 height (ftUS)",
+        VDATUM["North American Vertical Datum 1988"],
+        CS[vertical,1],
+            AXIS["gravity-related height",up,
+                LENGTHUNIT["US survey foot",0.304800609601219]],
+        GEOIDMODEL["GEOID12B"],
+        ID["EPSG",6360]]]
+
+=== VARIABLE LENGTH RECORDS (VLR / EVLR) ===
+VLR: user='LASF_Projection', id=2112, description='OGC WKT Coordinate System'
+VLR: user='laszip encoded', id=22204, description='http://laszip.org'
+
+Note: header bounds cover all points, not ground class 2 only.
+Point classifications and actual nominal tile edges cannot necessarily be determined from header bounds alone.
+
+========================================================================
+=== FILE METADATA ===
+File: C:\Users\sevas\Documents\MATLAB\CONDOR\data\raw_lidar\USGS_LPC_CA_AZ_FEMA_R9_Lidar_2017_D18_59172061.laz
+Size (MiB): 57.56
+LAS version: 1.4
+Point format: 6
+Point count: 12,531,077
+Creation date: 2019-04-12
+Generating software: GeoCue LAS Updater
+System identifier: Optech Galaxy
+Dimensions: X, Y, Z, intensity, return_number, number_of_returns, synthetic, key_point, withheld, overlap, scanner_channel, scan_direction_flag, edge_of_flight_line, classification, user_data, scan_angle, point_source_id, gps_time
+
+=== COORDINATE BOUNDS AND STORAGE ===
+X:
+  Minimum: 5917500.000000000000
+  Maximum: 5921999.990000000224
+  Extent:  4499.990000000224
+  Scale:   0.01
+  Offset:  -0
+Y:
+  Minimum: 2061000.000000000000
+  Maximum: 2065499.989999999991
+  Extent:  4499.989999999991
+  Scale:   0.01
+  Offset:  -0
+Z:
+  Minimum: 694.200000000000
+  Maximum: 2864.890000000000
+  Extent:  2170.690000000000
+  Scale:   0.01
+  Offset:  -0
+Coordinate formula: coordinate = stored integer * scale + offset
+
+=== COORDINATE REFERENCE SYSTEM (CRS) ===
+Name: NAD83(2011) / California zone 4 (ftUS) + NAVD88 height - Geoid12B (ftUS)
+Authority: None
+Coordinate axes and units:
+  X (east): US survey foot [SI conversion factor: 0.30480060960121924]
+  Y (north): US survey foot [SI conversion factor: 0.30480060960121924]
+  Gravity-related height (up): US survey foot [SI conversion factor: 0.30480060960121924]
+Component CRS: NAD83(2011) / California zone 4 (ftUS) ('EPSG', '6422')
+Component CRS: NAVD88 height (ftUS) ('EPSG', '6360')
+Full CRS WKT:
+COMPOUNDCRS["NAD83(2011) / California zone 4 (ftUS) + NAVD88 height - Geoid12B (ftUS)",
+    PROJCRS["NAD83(2011) / California zone 4 (ftUS)",
+        BASEGEOGCRS["NAD83(2011)",
+            DATUM["NAD83 (National Spatial Reference System 2011)",
+                ELLIPSOID["GRS 1980",6378137,298.257222101,
+                    LENGTHUNIT["metre",1]]],
+            PRIMEM["Greenwich",0,
+                ANGLEUNIT["degree",0.0174532925199433]],
+            ID["EPSG",6318]],
+        CONVERSION["unnamed",
+            METHOD["Lambert Conic Conformal (2SP)",
+                ID["EPSG",9802]],
+            PARAMETER["Latitude of 1st standard parallel",37.25,
+                ANGLEUNIT["degree",0.0174532925199433],
+                ID["EPSG",8823]],
+            PARAMETER["Latitude of 2nd standard parallel",36,
+                ANGLEUNIT["degree",0.0174532925199433],
+                ID["EPSG",8824]],
+            PARAMETER["Latitude of false origin",35.3333333333333,
+                ANGLEUNIT["degree",0.0174532925199433],
+                ID["EPSG",8821]],
+            PARAMETER["Longitude of false origin",-119,
+                ANGLEUNIT["degree",0.0174532925199433],
+                ID["EPSG",8822]],
+            PARAMETER["Easting at false origin",6561666.667,
+                LENGTHUNIT["US survey foot",0.304800609601219],
+                ID["EPSG",8826]],
+            PARAMETER["Northing at false origin",1640416.667,
+                LENGTHUNIT["US survey foot",0.304800609601219],
+                ID["EPSG",8827]]],
+        CS[Cartesian,2],
+            AXIS["x",east,
+                ORDER[1],
+                LENGTHUNIT["US survey foot",0.304800609601219]],
+            AXIS["y",north,
+                ORDER[2],
+                LENGTHUNIT["US survey foot",0.304800609601219]],
+        ID["EPSG",6422]],
+    VERTCRS["NAVD88 height (ftUS)",
+        VDATUM["North American Vertical Datum 1988"],
+        CS[vertical,1],
+            AXIS["gravity-related height",up,
+                LENGTHUNIT["US survey foot",0.304800609601219]],
+        GEOIDMODEL["GEOID12B"],
+        ID["EPSG",6360]]]
+
+=== VARIABLE LENGTH RECORDS (VLR / EVLR) ===
+VLR: user='LASF_Projection', id=2112, description='OGC WKT Coordinate System'
+VLR: user='laszip encoded', id=22204, description='http://laszip.org'
+
+Note: header bounds cover all points, not ground class 2 only.
+Point classifications and actual nominal tile edges cannot necessarily be determined from header bounds alone.
+
+========================================================================
+=== FILE METADATA ===
+File: C:\Users\sevas\Documents\MATLAB\CONDOR\data\raw_lidar\USGS_LPC_CA_AZ_FEMA_R9_Lidar_2017_D18_59172065.laz
+Size (MiB): 54.88
+LAS version: 1.4
+Point format: 6
+Point count: 11,870,747
+Creation date: 2019-04-12
+Generating software: GeoCue LAS Updater
+System identifier: Optech Galaxy
+Dimensions: X, Y, Z, intensity, return_number, number_of_returns, synthetic, key_point, withheld, overlap, scanner_channel, scan_direction_flag, edge_of_flight_line, classification, user_data, scan_angle, point_source_id, gps_time
+
+=== COORDINATE BOUNDS AND STORAGE ===
+X:
+  Minimum: 5917500.000000000000
+  Maximum: 5921999.990000000224
+  Extent:  4499.990000000224
+  Scale:   0.01
+  Offset:  -0
+Y:
+  Minimum: 2065500.000000000000
+  Maximum: 2069999.989999999991
+  Extent:  4499.989999999991
+  Scale:   0.01
+  Offset:  -0
+Z:
+  Minimum: 587.800000000000
+  Maximum: 2499.880000000000
+  Extent:  1912.080000000000
+  Scale:   0.01
+  Offset:  -0
+Coordinate formula: coordinate = stored integer * scale + offset
+
+=== COORDINATE REFERENCE SYSTEM (CRS) ===
+Name: NAD83(2011) / California zone 4 (ftUS) + NAVD88 height - Geoid12B (ftUS)
+Authority: None
+Coordinate axes and units:
+  X (east): US survey foot [SI conversion factor: 0.30480060960121924]
+  Y (north): US survey foot [SI conversion factor: 0.30480060960121924]
+  Gravity-related height (up): US survey foot [SI conversion factor: 0.30480060960121924]
+Component CRS: NAD83(2011) / California zone 4 (ftUS) ('EPSG', '6422')
+Component CRS: NAVD88 height (ftUS) ('EPSG', '6360')
+Full CRS WKT:
+COMPOUNDCRS["NAD83(2011) / California zone 4 (ftUS) + NAVD88 height - Geoid12B (ftUS)",
+    PROJCRS["NAD83(2011) / California zone 4 (ftUS)",
+        BASEGEOGCRS["NAD83(2011)",
+            DATUM["NAD83 (National Spatial Reference System 2011)",
+                ELLIPSOID["GRS 1980",6378137,298.257222101,
+                    LENGTHUNIT["metre",1]]],
+            PRIMEM["Greenwich",0,
+                ANGLEUNIT["degree",0.0174532925199433]],
+            ID["EPSG",6318]],
+        CONVERSION["unnamed",
+            METHOD["Lambert Conic Conformal (2SP)",
+                ID["EPSG",9802]],
+            PARAMETER["Latitude of 1st standard parallel",37.25,
+                ANGLEUNIT["degree",0.0174532925199433],
+                ID["EPSG",8823]],
+            PARAMETER["Latitude of 2nd standard parallel",36,
+                ANGLEUNIT["degree",0.0174532925199433],
+                ID["EPSG",8824]],
+            PARAMETER["Latitude of false origin",35.3333333333333,
+                ANGLEUNIT["degree",0.0174532925199433],
+                ID["EPSG",8821]],
+            PARAMETER["Longitude of false origin",-119,
+                ANGLEUNIT["degree",0.0174532925199433],
+                ID["EPSG",8822]],
+            PARAMETER["Easting at false origin",6561666.667,
+                LENGTHUNIT["US survey foot",0.304800609601219],
+                ID["EPSG",8826]],
+            PARAMETER["Northing at false origin",1640416.667,
+                LENGTHUNIT["US survey foot",0.304800609601219],
+                ID["EPSG",8827]]],
+        CS[Cartesian,2],
+            AXIS["x",east,
+                ORDER[1],
+                LENGTHUNIT["US survey foot",0.304800609601219]],
+            AXIS["y",north,
+                ORDER[2],
+                LENGTHUNIT["US survey foot",0.304800609601219]],
+        ID["EPSG",6422]],
+    VERTCRS["NAVD88 height (ftUS)",
+        VDATUM["North American Vertical Datum 1988"],
+        CS[vertical,1],
+            AXIS["gravity-related height",up,
+                LENGTHUNIT["US survey foot",0.304800609601219]],
+        GEOIDMODEL["GEOID12B"],
+        ID["EPSG",6360]]]
+
+=== VARIABLE LENGTH RECORDS (VLR / EVLR) ===
+VLR: user='LASF_Projection', id=2112, description='OGC WKT Coordinate System'
+VLR: user='laszip encoded', id=22204, description='http://laszip.org'
+
+Note: header bounds cover all points, not ground class 2 only.
+Point classifications and actual nominal tile edges cannot necessarily be determined from header bounds alone.
+
+========================================================================
+=== FILE METADATA ===
+File: C:\Users\sevas\Documents\MATLAB\CONDOR\data\raw_lidar\USGS_LPC_CA_AZ_FEMA_R9_Lidar_2017_D18_59222061.laz
+Size (MiB): 54.58
+LAS version: 1.4
+Point format: 6
+Point count: 11,835,375
+Creation date: 2019-01-02
+Generating software: GeoCue LAS Updater
+System identifier: Optech Galaxy
+Dimensions: X, Y, Z, intensity, return_number, number_of_returns, synthetic, key_point, withheld, overlap, scanner_channel, scan_direction_flag, edge_of_flight_line, classification, user_data, scan_angle, point_source_id, gps_time
+
+=== COORDINATE BOUNDS AND STORAGE ===
+X:
+  Minimum: 5922000.000000000000
+  Maximum: 5926499.990000000224
+  Extent:  4499.990000000224
+  Scale:   0.01
+  Offset:  -0
+Y:
+  Minimum: 2061000.000000000000
+  Maximum: 2065499.989999999991
+  Extent:  4499.989999999991
+  Scale:   0.01
+  Offset:  -0
+Z:
+  Minimum: 796.580000000000
+  Maximum: 3010.860000000000
+  Extent:  2214.280000000000
+  Scale:   0.01
+  Offset:  -0
+Coordinate formula: coordinate = stored integer * scale + offset
+
+=== COORDINATE REFERENCE SYSTEM (CRS) ===
+Name: NAD83(2011) / California zone 4 (ftUS) + NAVD88 height - Geoid12B (ftUS)
+Authority: None
+Coordinate axes and units:
+  X (east): US survey foot [SI conversion factor: 0.30480060960121924]
+  Y (north): US survey foot [SI conversion factor: 0.30480060960121924]
+  Gravity-related height (up): US survey foot [SI conversion factor: 0.30480060960121924]
+Component CRS: NAD83(2011) / California zone 4 (ftUS) ('EPSG', '6422')
+Component CRS: NAVD88 height (ftUS) ('EPSG', '6360')
+Full CRS WKT:
+COMPOUNDCRS["NAD83(2011) / California zone 4 (ftUS) + NAVD88 height - Geoid12B (ftUS)",
+    PROJCRS["NAD83(2011) / California zone 4 (ftUS)",
+        BASEGEOGCRS["NAD83(2011)",
+            DATUM["NAD83 (National Spatial Reference System 2011)",
+                ELLIPSOID["GRS 1980",6378137,298.257222101,
+                    LENGTHUNIT["metre",1]]],
+            PRIMEM["Greenwich",0,
+                ANGLEUNIT["degree",0.0174532925199433]],
+            ID["EPSG",6318]],
+        CONVERSION["unnamed",
+            METHOD["Lambert Conic Conformal (2SP)",
+                ID["EPSG",9802]],
+            PARAMETER["Latitude of 1st standard parallel",37.25,
+                ANGLEUNIT["degree",0.0174532925199433],
+                ID["EPSG",8823]],
+            PARAMETER["Latitude of 2nd standard parallel",36,
+                ANGLEUNIT["degree",0.0174532925199433],
+                ID["EPSG",8824]],
+            PARAMETER["Latitude of false origin",35.3333333333333,
+                ANGLEUNIT["degree",0.0174532925199433],
+                ID["EPSG",8821]],
+            PARAMETER["Longitude of false origin",-119,
+                ANGLEUNIT["degree",0.0174532925199433],
+                ID["EPSG",8822]],
+            PARAMETER["Easting at false origin",6561666.667,
+                LENGTHUNIT["US survey foot",0.304800609601219],
+                ID["EPSG",8826]],
+            PARAMETER["Northing at false origin",1640416.667,
+                LENGTHUNIT["US survey foot",0.304800609601219],
+                ID["EPSG",8827]]],
+        CS[Cartesian,2],
+            AXIS["x",east,
+                ORDER[1],
+                LENGTHUNIT["US survey foot",0.304800609601219]],
+            AXIS["y",north,
+                ORDER[2],
+                LENGTHUNIT["US survey foot",0.304800609601219]],
+        ID["EPSG",6422]],
+    VERTCRS["NAVD88 height (ftUS)",
+        VDATUM["North American Vertical Datum 1988"],
+        CS[vertical,1],
+            AXIS["gravity-related height",up,
+                LENGTHUNIT["US survey foot",0.304800609601219]],
+        GEOIDMODEL["GEOID12B"],
+        ID["EPSG",6360]]]
+
+=== VARIABLE LENGTH RECORDS (VLR / EVLR) ===
+VLR: user='LASF_Projection', id=2112, description='OGC WKT Coordinate System'
+VLR: user='laszip encoded', id=22204, description='http://laszip.org'
+
+Note: header bounds cover all points, not ground class 2 only.
+Point classifications and actual nominal tile edges cannot necessarily be determined from header bounds alone.
+
+========================================================================
+=== FILE METADATA ===
+File: C:\Users\sevas\Documents\MATLAB\CONDOR\data\raw_lidar\USGS_LPC_CA_AZ_FEMA_R9_Lidar_2017_D18_59222065.laz
+Size (MiB): 50.46
+LAS version: 1.4
+Point format: 6
+Point count: 11,061,636
+Creation date: 2019-01-02
+Generating software: GeoCue LAS Updater
+System identifier: Optech Galaxy
+Dimensions: X, Y, Z, intensity, return_number, number_of_returns, synthetic, key_point, withheld, overlap, scanner_channel, scan_direction_flag, edge_of_flight_line, classification, user_data, scan_angle, point_source_id, gps_time
+
+=== COORDINATE BOUNDS AND STORAGE ===
+X:
+  Minimum: 5922000.000000000000
+  Maximum: 5926499.990000000224
+  Extent:  4499.990000000224
+  Scale:   0.01
+  Offset:  -0
+Y:
+  Minimum: 2065500.000000000000
+  Maximum: 2069999.989999999991
+  Extent:  4499.989999999991
+  Scale:   0.01
+  Offset:  -0
+Z:
+  Minimum: 889.300000000000
+  Maximum: 2852.430000000000
+  Extent:  1963.130000000000
+  Scale:   0.01
+  Offset:  -0
+Coordinate formula: coordinate = stored integer * scale + offset
+
+=== COORDINATE REFERENCE SYSTEM (CRS) ===
+Name: NAD83(2011) / California zone 4 (ftUS) + NAVD88 height - Geoid12B (ftUS)
+Authority: None
+Coordinate axes and units:
+  X (east): US survey foot [SI conversion factor: 0.30480060960121924]
+  Y (north): US survey foot [SI conversion factor: 0.30480060960121924]
+  Gravity-related height (up): US survey foot [SI conversion factor: 0.30480060960121924]
+Component CRS: NAD83(2011) / California zone 4 (ftUS) ('EPSG', '6422')
+Component CRS: NAVD88 height (ftUS) ('EPSG', '6360')
+Full CRS WKT:
+COMPOUNDCRS["NAD83(2011) / California zone 4 (ftUS) + NAVD88 height - Geoid12B (ftUS)",
+    PROJCRS["NAD83(2011) / California zone 4 (ftUS)",
+        BASEGEOGCRS["NAD83(2011)",
+            DATUM["NAD83 (National Spatial Reference System 2011)",
+                ELLIPSOID["GRS 1980",6378137,298.257222101,
+                    LENGTHUNIT["metre",1]]],
+            PRIMEM["Greenwich",0,
+                ANGLEUNIT["degree",0.0174532925199433]],
+            ID["EPSG",6318]],
+        CONVERSION["unnamed",
+            METHOD["Lambert Conic Conformal (2SP)",
+                ID["EPSG",9802]],
+            PARAMETER["Latitude of 1st standard parallel",37.25,
+                ANGLEUNIT["degree",0.0174532925199433],
+                ID["EPSG",8823]],
+            PARAMETER["Latitude of 2nd standard parallel",36,
+                ANGLEUNIT["degree",0.0174532925199433],
+                ID["EPSG",8824]],
+            PARAMETER["Latitude of false origin",35.3333333333333,
+                ANGLEUNIT["degree",0.0174532925199433],
+                ID["EPSG",8821]],
+            PARAMETER["Longitude of false origin",-119,
+                ANGLEUNIT["degree",0.0174532925199433],
+                ID["EPSG",8822]],
+            PARAMETER["Easting at false origin",6561666.667,
+                LENGTHUNIT["US survey foot",0.304800609601219],
+                ID["EPSG",8826]],
+            PARAMETER["Northing at false origin",1640416.667,
+                LENGTHUNIT["US survey foot",0.304800609601219],
+                ID["EPSG",8827]]],
+        CS[Cartesian,2],
+            AXIS["x",east,
+                ORDER[1],
+                LENGTHUNIT["US survey foot",0.304800609601219]],
+            AXIS["y",north,
+                ORDER[2],
+                LENGTHUNIT["US survey foot",0.304800609601219]],
+        ID["EPSG",6422]],
+    VERTCRS["NAVD88 height (ftUS)",
+        VDATUM["North American Vertical Datum 1988"],
+        CS[vertical,1],
+            AXIS["gravity-related height",up,
+                LENGTHUNIT["US survey foot",0.304800609601219]],
+        GEOIDMODEL["GEOID12B"],
+        ID["EPSG",6360]]]
+
+=== VARIABLE LENGTH RECORDS (VLR / EVLR) ===
+VLR: user='LASF_Projection', id=2112, description='OGC WKT Coordinate System'
+VLR: user='laszip encoded', id=22204, description='http://laszip.org'
+
+Note: header bounds cover all points, not ground class 2 only.
+Point classifications and actual nominal tile edges cannot necessarily be determined from header bounds alone.
+
+========================================================================
+=== FILE METADATA ===
+File: C:\Users\sevas\Documents\MATLAB\CONDOR\data\raw_lidar\USGS_LPC_CA_AZ_FEMA_R9_Lidar_2017_D18_59262065.laz
+Size (MiB): 47.90
+LAS version: 1.4
+Point format: 6
+Point count: 10,779,094
+Creation date: 2019-01-02
+Generating software: GeoCue LAS Updater
+System identifier: Optech Galaxy
+Dimensions: X, Y, Z, intensity, return_number, number_of_returns, synthetic, key_point, withheld, overlap, scanner_channel, scan_direction_flag, edge_of_flight_line, classification, user_data, scan_angle, point_source_id, gps_time
+
+=== COORDINATE BOUNDS AND STORAGE ===
+X:
+  Minimum: 5926500.000000000000
+  Maximum: 5930999.990000000224
+  Extent:  4499.990000000224
+  Scale:   0.01
+  Offset:  -0
+Y:
+  Minimum: 2065500.000000000000
+  Maximum: 2069999.989999999991
+  Extent:  4499.989999999991
+  Scale:   0.01
+  Offset:  -0
+Z:
+  Minimum: 962.480000000000
+  Maximum: 1885.230000000000
+  Extent:  922.750000000000
+  Scale:   0.01
+  Offset:  -0
+Coordinate formula: coordinate = stored integer * scale + offset
+
+=== COORDINATE REFERENCE SYSTEM (CRS) ===
+Name: NAD83(2011) / California zone 4 (ftUS) + NAVD88 height - Geoid12B (ftUS)
+Authority: None
+Coordinate axes and units:
+  X (east): US survey foot [SI conversion factor: 0.30480060960121924]
+  Y (north): US survey foot [SI conversion factor: 0.30480060960121924]
+  Gravity-related height (up): US survey foot [SI conversion factor: 0.30480060960121924]
+Component CRS: NAD83(2011) / California zone 4 (ftUS) ('EPSG', '6422')
+Component CRS: NAVD88 height (ftUS) ('EPSG', '6360')
+Full CRS WKT:
+COMPOUNDCRS["NAD83(2011) / California zone 4 (ftUS) + NAVD88 height - Geoid12B (ftUS)",
+    PROJCRS["NAD83(2011) / California zone 4 (ftUS)",
+        BASEGEOGCRS["NAD83(2011)",
+            DATUM["NAD83 (National Spatial Reference System 2011)",
+                ELLIPSOID["GRS 1980",6378137,298.257222101,
+                    LENGTHUNIT["metre",1]]],
+            PRIMEM["Greenwich",0,
+                ANGLEUNIT["degree",0.0174532925199433]],
+            ID["EPSG",6318]],
+        CONVERSION["unnamed",
+            METHOD["Lambert Conic Conformal (2SP)",
+                ID["EPSG",9802]],
+            PARAMETER["Latitude of 1st standard parallel",37.25,
+                ANGLEUNIT["degree",0.0174532925199433],
+                ID["EPSG",8823]],
+            PARAMETER["Latitude of 2nd standard parallel",36,
+                ANGLEUNIT["degree",0.0174532925199433],
+                ID["EPSG",8824]],
+            PARAMETER["Latitude of false origin",35.3333333333333,
+                ANGLEUNIT["degree",0.0174532925199433],
+                ID["EPSG",8821]],
+            PARAMETER["Longitude of false origin",-119,
+                ANGLEUNIT["degree",0.0174532925199433],
+                ID["EPSG",8822]],
+            PARAMETER["Easting at false origin",6561666.667,
+                LENGTHUNIT["US survey foot",0.304800609601219],
+                ID["EPSG",8826]],
+            PARAMETER["Northing at false origin",1640416.667,
+                LENGTHUNIT["US survey foot",0.304800609601219],
+                ID["EPSG",8827]]],
+        CS[Cartesian,2],
+            AXIS["x",east,
+                ORDER[1],
+                LENGTHUNIT["US survey foot",0.304800609601219]],
+            AXIS["y",north,
+                ORDER[2],
+                LENGTHUNIT["US survey foot",0.304800609601219]],
+        ID["EPSG",6422]],
+    VERTCRS["NAVD88 height (ftUS)",
+        VDATUM["North American Vertical Datum 1988"],
+        CS[vertical,1],
+            AXIS["gravity-related height",up,
+                LENGTHUNIT["US survey foot",0.304800609601219]],
+        GEOIDMODEL["GEOID12B"],
+        ID["EPSG",6360]]]
+
+=== VARIABLE LENGTH RECORDS (VLR / EVLR) ===
+VLR: user='LASF_Projection', id=2112, description='OGC WKT Coordinate System'
+VLR: user='laszip encoded', id=22204, description='http://laszip.org'
+
+Note: header bounds cover all points, not ground class 2 only.
+Point classifications and actual nominal tile edges cannot necessarily be determined from header bounds alone.
+
+SUMMARY: 7 successful, 0 failed.

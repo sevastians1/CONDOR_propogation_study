@@ -11,10 +11,12 @@ fig = figure('Color', 'white');
 ax = axes(fig);
 
 % 4. Plot filled contours and optional overlay lines onto ax
-contourf(ax, X, Y, Z, 20, 'LineColor', 'none');
+% contourf(ax, X, Y, Z, 20, 'LineColor', 'none');
 hold(ax, 'on');
 contour(ax, X, Y, Z, 20, 'k', 'LineWidth', 0.35); % Comment out if you only want filled contours
 hold(ax, 'off');
+
+
 
 
 % 5. Create RSSI trail overlay
@@ -42,8 +44,8 @@ scatter(ax2, rssi_easting, rssi_northing, ...
 colormap(ax2, hot);
 clim(ax2, [0 1]);
 
-% cb2 = colorbar(ax2);
-% cb2.Label.String = 'Signal Strength (brighter = stronger)';
+cb2 = colorbar(ax2);
+cb2.Label.String = 'Signal Strength (brighter = stronger)';
 
 % Transparent axes
 set(ax2, 'Color', 'none', ...
