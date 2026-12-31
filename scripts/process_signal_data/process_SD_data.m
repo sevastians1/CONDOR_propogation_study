@@ -54,18 +54,19 @@ for i = 1:height(signalData)
 
     northing_idx = floor((northing - x_min) / grid_step) + 1;
     easting_idx = floor((easting - y_min) / grid_step) + 1;
-
-    % 2.d Assign the RSSI value to the correct x, y coords from last step
-    if isnan(tileData.Signal_strength(northing_idx, easting_idx))
-        tileData.Signal_strength(northing_idx, easting_idx) = 0;
-    end
     
-    tileData.Signal_strength(northing_idx, easting_idx) = tileData.Signal_strength(northing_idx, easting_idx) + current_rssi;
-
-    % 2.d Assign the RSSI count (for multiple data points)
-    tileData.Signal_count(northing_idx,easting_idx) = ...
-        tileData.Signal_count(northing_idx,easting_idx) + 1;
-
+    % 2.d Accumulate RSSI value
+    tileData.Signal_accumulated(northing_idx, easting_idx) = ...
+        tileData.Signal_accumulated(northing_idx, easting_idx) + current_rssi;
+    
+    % Increment RSSI measurement count
+    tileData.Signal_count(northing_idx, easting_idx) = ...
+        tileData.Signal_count(northing_idx, easting_idx) + 1;
+    
+    % 2.e Calculate average RSSI
+    tileData.Signal_strength_avg(northing_idx, easting_idx) = ...
+        tileData.Signal_accumulated(northing_idx, easting_idx) / ...
+        tileData.Signal_count(northing_idx, easting_idx);
 end
 
 % 3 Save final tile
