@@ -1,12 +1,11 @@
 % download_lidar.m
 
 %1. Take an initial lat/long border
-top_lat     = 36.472698;
-right_long  = -121.187473;
+top_lat     = 36.492368; 
+right_long  = -121.168747;
 
-bot_lat     = 36.474441;
-left_long   = -121.185413;
-
+bot_lat     = 36.465621;
+left_long   = -121.204207;
 
 %1.b convert to USNG coords
 [right_easting, north_northing] = latlon2USNG(top_lat, right_long);
