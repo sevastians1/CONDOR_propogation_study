@@ -4,3 +4,5 @@
 output/*/**
 !output/*/
 *.png
+data/raw_lidar/*.laz
+data/processed_lidar_tiles/*.mat

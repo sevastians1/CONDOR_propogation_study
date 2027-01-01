@@ -18,6 +18,10 @@ function process_one_lidar_tile(fileName)
     targetResolution =1;
     targetStep  =targetResolution * (3937/1200); % One meter in US survey feet
     tileWidth = 4500; % US survey feet
+    %WARNING for if doesnt follow the tilewidth
+    if abs(diff(reader.XLimits) - tileWidth) > 0.02 || abs(diff(reader.YLimits) - tileWidth) > 0.02
+        fprintf('Unexpected tile dimensions: %s\n', fileName);
+    end
 
     % 2.b Calculate number of cells and adjusted grid spacing
     numCols = round(tileWidth / targetStep );
@@ -88,19 +92,30 @@ function process_one_lidar_tile(fileName)
     
     %% 5. Package all data into a Structured Container (`tileData`)
     fprintf('Packaging tile metadata and data structures...\n');
+    
     tileData = struct();
+    
+    % Geographic metadata
     tileData.bounds = [xMin, xMax, yMin, yMax];
     tileData.gridStep = gridStep;
-    tileData.EastingGrid = X_grid;
-    tileData.NorthingGrid = Y_grid;
+    
+    % Geographic coordinate vectors
+    tileData.Easting = xCenters;
+    tileData.Northing = yCenters(:);
+    
+    % Elevation matrix
     tileData.ElevationGrid = Z_elevation;
+    
+    % Vegetation
     tileData.Veg.VegEasting = Xv_sub;
     tileData.Veg.VegNorthing = Yv_sub;
     tileData.Veg.VegElevation = Zv_sub;
-
-    tileData.Signal_accumulated = zeros(size(Z_elevation));
-    tileData.Signal_count = zeros(size(Z_elevation));
-    tileData.Signal_strength_avg = NaN(size(Z_elevation));
+    
+    % RSSI matrices (unchanged for now)
+    
+    tileData.Signal_accumulated = sparse(numRows, numCols); %sparse, not dense b/c saves memory, not that many values in RSSI here (Not every cell is filled)
+    tileData.Signal_count = sparse(numRows, numCols);
+    tileData.Signal_strength_avg = sparse(numRows, numCols);
 
     %% 6. Save to Disk using -v7.3 (HDF5 Binary Format)
     

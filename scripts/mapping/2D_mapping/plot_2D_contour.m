@@ -1,29 +1,36 @@
-% 1. Load tile data into a container structure
-D = load('./data/processed_lidar_tiles/tile_20610_59175_20655_59220.mat');
-
-% 2. Extract grids
-X = D.tileData.EastingGrid;
-Y = D.tileData.NorthingGrid;
-Z = D.tileData.ElevationGrid;
-
-% 3. Create figure and explicit axes handle
+%% 1. Create figure
 fig = figure('Color', 'white');
 ax = axes(fig);
 
-% 4. Plot terrain contours
-contourf(ax, X, Y, Z, 20, 'LineColor', 'none');
+%% 2. Determine geographic image boundaries
+gridStep = renderRegion.gridStep;
+
+%ex   x = [firstEasting, lastEasting];
+%ex   y = [firstNorthing, lastNorthing];
+x_bounds = [renderRegion.tileBounds(1) + gridStep/2, ...
+     renderRegion.tileBounds(2) - gridStep/2];
+
+y_bounds = [renderRegion.tileBounds(3) + gridStep/2, ...
+     renderRegion.tileBounds(4) - gridStep/2];
+
+%% 3. Render elevation raster
+image(ax, x_bounds, y_bounds, renderRegion.Z_image, 'CDataMapping', 'direct');
+
+colormap(ax, [0 0 0; parula(255)]);
+
+%% 4. Render contour lines
 hold(ax, 'on');
-contour(ax, X, Y, Z, 20, 'k', 'LineWidth', 0.35); % Comment out if you only want filled contours
+
+plot(ax, renderRegion.xContour, renderRegion.yContour, ...
+    'k', 'LineWidth', 0.35);
+
 hold(ax, 'off');
 
-colormap(ax, parula(256));
-
-
+%% 5. Configure axes
+axis(ax, 'xy');
 axis(ax, 'equal');
 axis(ax, 'tight');
 
 xlabel(ax, 'Easting (ftUS)');
 ylabel(ax, 'Northing (ftUS)');
 title(ax, 'LiDAR Terrain Map');
-
-hold(ax, 'off');
