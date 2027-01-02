@@ -42,6 +42,9 @@ if showRSSI
     plot_2D_RSSI;
 end
 
+%% 6. Render geographic markers
+plot_2D_markers;
+
 %% 6. Save figure
 if saveRender
     save_figure;

@@ -1,34 +1,20 @@
-%% 1. Create figure
-fig = figure('Color', 'white');
-ax = axes(fig);
-
-%% 2. Determine geographic image boundaries
-gridStep = renderRegion.gridStep;
-
-x = [renderRegion.tileBounds(1) + gridStep/2, ...
-     renderRegion.tileBounds(2) - gridStep/2];
-
-y = [renderRegion.tileBounds(3) + gridStep/2, ...
-     renderRegion.tileBounds(4) - gridStep/2];
-
-%% 3. Render elevation raster
-image(ax, x, y, renderRegion.Z_image, 'CDataMapping', 'direct');
-
-colormap(ax, [0 0 0; parula(255)]);
-
-%% 4. Render contour lines
-hold(ax, 'on');
-
-plot(ax, renderRegion.xContour, renderRegion.yContour, ...
-    'k', 'LineWidth', 0.35);
-
-hold(ax, 'off');
-
-%% 5. Configure axes
-axis(ax, 'xy');
-axis(ax, 'equal');
-axis(ax, 'tight');
-
-xlabel(ax, 'Easting (ftUS)');
-ylabel(ax, 'Northing (ftUS)');
-title(ax, 'LiDAR Terrain Map');
+https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/CA_AZ_FEMA_R9_Lidar_2017_D18/CA_FEMA_Z4_B1_2018/LAZ/USGS_LPC_CA_AZ_FEMA_R9_Lidar_2017_D18_59262074.laz
+https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/CA_AZ_FEMA_R9_Lidar_2017_D18/CA_FEMA_Z4_B1_2018/LAZ/USGS_LPC_CA_AZ_FEMA_R9_Lidar_2017_D18_59262070.laz
+https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/CA_AZ_FEMA_R9_Lidar_2017_D18/CA_FEMA_Z4_B1_2018/LAZ/USGS_LPC_CA_AZ_FEMA_R9_Lidar_2017_D18_59262065.laz
+https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/CA_AZ_FEMA_R9_Lidar_2017_D18/CA_FEMA_Z4_B1_2018/LAZ/USGS_LPC_CA_AZ_FEMA_R9_Lidar_2017_D18_59262061.laz
+https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/CA_AZ_FEMA_R9_Lidar_2017_D18/CA_FEMA_Z4_B1_2018/LAZ/USGS_LPC_CA_AZ_FEMA_R9_Lidar_2017_D18_59262056.laz
+https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/CA_AZ_FEMA_R9_Lidar_2017_D18/CA_FEMA_Z4_B1_2018/LAZ/USGS_LPC_CA_AZ_FEMA_R9_Lidar_2017_D18_59222074.laz
+https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/CA_AZ_FEMA_R9_Lidar_2017_D18/CA_FEMA_Z4_B1_2018/LAZ/USGS_LPC_CA_AZ_FEMA_R9_Lidar_2017_D18_59222070.laz
+https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/CA_AZ_FEMA_R9_Lidar_2017_D18/CA_FEMA_Z4_B1_2018/LAZ/USGS_LPC_CA_AZ_FEMA_R9_Lidar_2017_D18_59222065.laz
+https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/CA_AZ_FEMA_R9_Lidar_2017_D18/CA_FEMA_Z4_B1_2018/LAZ/USGS_LPC_CA_AZ_FEMA_R9_Lidar_2017_D18_59222061.laz
+https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/CA_AZ_FEMA_R9_Lidar_2017_D18/CA_FEMA_Z4_B1_2018/LAZ/USGS_LPC_CA_AZ_FEMA_R9_Lidar_2017_D18_59222056.laz
+https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/CA_AZ_FEMA_R9_Lidar_2017_D18/CA_FEMA_Z4_B1_2018/LAZ/USGS_LPC_CA_AZ_FEMA_R9_Lidar_2017_D18_59172074.laz
+https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/CA_AZ_FEMA_R9_Lidar_2017_D18/CA_FEMA_Z4_B1_2018/LAZ/USGS_LPC_CA_AZ_FEMA_R9_Lidar_2017_D18_59172070.laz
+https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/CA_AZ_FEMA_R9_Lidar_2017_D18/CA_FEMA_Z4_B1_2018/LAZ/USGS_LPC_CA_AZ_FEMA_R9_Lidar_2017_D18_59172065.laz
+https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/CA_AZ_FEMA_R9_Lidar_2017_D18/CA_FEMA_Z4_B1_2018/LAZ/USGS_LPC_CA_AZ_FEMA_R9_Lidar_2017_D18_59172061.laz
+https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/CA_AZ_FEMA_R9_Lidar_2017_D18/CA_FEMA_Z4_B1_2018/LAZ/USGS_LPC_CA_AZ_FEMA_R9_Lidar_2017_D18_59172056.laz
+https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/CA_AZ_FEMA_R9_Lidar_2017_D18/CA_FEMA_Z4_B1_2018/LAZ/USGS_LPC_CA_AZ_FEMA_R9_Lidar_2017_D18_59132074.laz
+https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/CA_AZ_FEMA_R9_Lidar_2017_D18/CA_FEMA_Z4_B1_2018/LAZ/USGS_LPC_CA_AZ_FEMA_R9_Lidar_2017_D18_59132070.laz
+https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/CA_AZ_FEMA_R9_Lidar_2017_D18/CA_FEMA_Z4_B1_2018/LAZ/USGS_LPC_CA_AZ_FEMA_R9_Lidar_2017_D18_59132065.laz
+https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/CA_AZ_FEMA_R9_Lidar_2017_D18/CA_FEMA_Z4_B1_2018/LAZ/USGS_LPC_CA_AZ_FEMA_R9_Lidar_2017_D18_59132061.laz
+https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/CA_AZ_FEMA_R9_Lidar_2017_D18/CA_FEMA_Z4_B1_2018/LAZ/USGS_LPC_CA_AZ_FEMA_R9_Lidar_2017_D18_59132056.laz

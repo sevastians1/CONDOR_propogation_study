@@ -1,10 +1,17 @@
 %% 1. Define geographic search area
 
-top_lat    = 36.492368;
-right_long = -121.168747;
+top_lat    = 36.514794;
+right_long = -121.140262;
 
-bot_lat    = 36.465621;
-left_long  = -121.204207;
+bot_lat    = 36.456821;
+left_long  = -121.215449;
+
+% 
+% top_lat    = 37.352548;
+% right_long = -121.936300;
+% 
+% bot_lat    = 37.344706;
+% left_long  = -121.942352;
 
 tileBuffer = 5;
 
