@@ -49,29 +49,10 @@ function [Z_combined, renderRegion] = aggregate_render_region(renderRegion)
             Z_combined(rowStart:rowEnd, colStart:colEnd) = ...
                 D.tileData.ElevationGrid;
 
-            % 3.e Find cells containing RSSI measurements
-            [rows, cols, counts] = find(D.tileData.Signal_count);
-
-            idx = sub2ind(size(D.tileData.Signal_count), rows, cols);
-
-            % 3.f Extract and store RSSI measurements
-            rssiEasting{r,c}  = reshape(D.tileData.Easting(cols), [], 1);
-            rssiNorthing{r,c} = reshape(D.tileData.Northing(rows), [], 1);
-            rssiAverage{r,c}  = full(D.tileData.Signal_strength_avg(idx));
-            rssiCount{r,c}    = counts;
-
             % 3.g Release original tile
             clear D;
 
         end
     end
-
-
-    %% 4. Combine and encapsulate RSSI measurements
-
-    renderRegion.rssiEasting  = vertcat(rssiEasting{:});
-    renderRegion.rssiNorthing = vertcat(rssiNorthing{:});
-    renderRegion.rssiAverage  = vertcat(rssiAverage{:});
-    renderRegion.rssiCount    = vertcat(rssiCount{:});
 
 end

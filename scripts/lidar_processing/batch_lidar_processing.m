@@ -13,13 +13,27 @@ if isempty(fileList)
     error('No .laz files found in folder: %s', inputFolder);
 end
     
-%%2 Loop through each file individually and feed it to the function
-    for i = 1:length(fileList)
-        % Build the full file path for the current file
-        currentFileName = fullfile(fileList(i).folder, fileList(i).name);
+%% 2. Process each LiDAR file individually
 
-        % Call your function, passing the filename as the required input
+successCount = 0;
+failedCount = 0;
+
+for i = 1:length(fileList)
+
+    % 2.a Construct full file path
+    currentFileName = fullfile(fileList(i).folder, fileList(i).name);
+
+    % 2.b Attempt to process current tile
+    try
         process_one_lidar_tile(currentFileName);
+        successCount = successCount + 1;
+
+    catch ME
+        failedCount = failedCount + 1;
+
+        fprintf(2, '\nFailed: %s\n', fileList(i).name);
+        fprintf(2, 'Error: %s\n', ME.message);
+        fprintf(2, 'Skipping tile...\n\n');
     end
 
-    fprintf('All files processed successfully!\n');
+end

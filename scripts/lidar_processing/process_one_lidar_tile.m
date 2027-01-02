@@ -111,12 +111,6 @@ function process_one_lidar_tile(fileName)
     tileData.Veg.VegNorthing = Yv_sub;
     tileData.Veg.VegElevation = Zv_sub;
     
-    % RSSI matrices (unchanged for now)
-    
-    tileData.Signal_accumulated = sparse(numRows, numCols); %sparse, not dense b/c saves memory, not that many values in RSSI here (Not every cell is filled)
-    tileData.Signal_count = sparse(numRows, numCols);
-    tileData.Signal_strength_avg = sparse(numRows, numCols);
-
     %% 6. Save to Disk using -v7.3 (HDF5 Binary Format)
     
     %6.a Define output file name based off of bounds
