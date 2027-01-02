@@ -1,44 +1,72 @@
-%% 3. Search processed LiDAR folder
+%% 1. Define geographic search area
 
-tileFolder = './data/processed_lidar_tiles';
+top_lat    = 36.492368;
+right_long = -121.168747;
 
-files = dir(fullfile(tileFolder, 'tile_*.mat'));
+bot_lat    = 36.465621;
+left_long  = -121.204207;
 
-% Determine tile arrangement
-numTileRows = round((tile_n_max - tile_n_min) / tileWidth);
-numTileCols = round((tile_e_max - tile_e_min) / tileWidth);
+tileBuffer = 5;
 
-% Initialize empty tile filename matrix
-tileList = strings(numTileRows, numTileCols);
+%% 2. Convert geographic coordinates
 
-for i = 1:length(files)
+[right_easting, north_northing] = latlon2USNG(top_lat, right_long);
+[left_easting, south_northing] = latlon2USNG(bot_lat, left_long);
 
-    % 3.a Extract boundaries from filename
-    values = sscanf(files(i).name, 'tile_%d_%d_%d_%d.mat');
+% Normalize to USGS filename coordinate convention
+right_easting  = right_easting / 1000;
+left_easting   = left_easting / 1000;
+north_northing = north_northing / 1000;
+south_northing = south_northing / 1000;
 
-    if numel(values) ~= 4
+% Calculate buffered search boundaries
+e_min = min(left_easting, right_easting) - tileBuffer;
+e_max = max(left_easting, right_easting) + tileBuffer;
+
+n_min = min(south_northing, north_northing) - tileBuffer;
+n_max = max(south_northing, north_northing) + tileBuffer;
+
+%% 3. Load available LiDAR download links
+
+laz_download_links = readlines("./data/lidar_search_area/online_laz_download_links.txt");
+laz_download_links = strip(laz_download_links);
+laz_download_links = laz_download_links(strlength(laz_download_links) > 0);
+
+matching_links = strings(0, 1);
+
+%% 4. Find links within search area
+
+for i = 1:length(laz_download_links)
+
+    % 4.a Extract tile identification code
+    fileName = laz_download_links(i);
+    cleanName = erase(fileName, ".laz");
+    len = strlength(cleanName);
+
+    if len < 8
         continue;
     end
 
-    % Convert filename values back into US survey feet
-    tileSouth = values(1) * 100;
-    tileWest  = values(2) * 100;
-    tileNorth = values(3) * 100;
-    tileEast  = values(4) * 100;
+    tileCode = extractBetween(cleanName, len - 7, len);
 
-    % 3.b Check whether tile overlaps search area
-    if tileWest < e_max && tileEast > e_min && ...
-       tileSouth < n_max && tileNorth > n_min
+    % 4.b Extract tile coordinates
+    eastingNum = str2double(extractBefore(tileCode, 5));
+    northingNum = str2double(extractAfter(tileCode, 4));
 
-        % 3.c Determine tile's position in rendering region
-        r = round((tileSouth - tile_n_min) / tileWidth) + 1;
-        c = round((tileWest - tile_e_min) / tileWidth) + 1;
+    % 4.c Check whether tile is within search boundaries
+    if eastingNum >= e_min && eastingNum <= e_max && ...
+       northingNum >= n_min && northingNum <= n_max
 
-        % 3.d Store matching filename
-        tileList(r, c) = string(files(i).name);
+        matching_links(end + 1, 1) = fileName;
+
+        fprintf('Found tile: %s\n', fileName);
 
     end
 end
 
-fprintf('Tiles required: %d\n', numel(tileList));
-fprintf('Tiles found: %d\n', nnz(tileList ~= ""));
+%% 5. Save matching download links
+
+writelines(matching_links, ...
+    "./data/lidar_search_area/search_area_download_links.txt");
+
+fprintf('\nMatching tiles found: %d\n', numel(matching_links));

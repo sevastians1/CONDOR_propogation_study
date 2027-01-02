@@ -3,6 +3,7 @@ clear
 
 showRSSI = true;
 saveRender = true;
+current_render_study = 
 
 %16 tiles centered on bear gulch res
 top_lat    = 36.4952;
@@ -12,11 +13,11 @@ bot_lat    = 36.4616;
 left_long  = -121.2068;
 
 %1 tile Bear gulch resoviour
-top_lat    = 36.478035;
-right_long = -121.183417;
-
-bot_lat    = 36.471941;
-left_long  = -121.187956;
+% top_lat    = 36.478035;
+% right_long = -121.183417;
+% 
+% bot_lat    = 36.471941;
+% left_long  = -121.187956;
 
 
 %% 1. Define rendering region

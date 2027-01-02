@@ -1,4 +1,4 @@
-function [Z_combined, renderRegion] = assemble_render_region(renderRegion)
+function [Z_combined, renderRegion] = aggregate_render_region(renderRegion)
 
     %% 1. Preallocate combined elevation matrix
 
